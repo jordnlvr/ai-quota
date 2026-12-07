@@ -9,6 +9,8 @@
 
 Check headroom from your terminal, a shell statusline, or a local dark/light dashboard. ai-quota reads local CLI logs where available or accepts a JSON snapshot. It needs no cloud account and sends no telemetry.
 
+![ai-quota dashboard](./assets/dashboard-dark.png)
+
 ## Quickstart
 
 Requires Node.js 22 or later.
