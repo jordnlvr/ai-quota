@@ -1,0 +1,55 @@
+{
+  "name": "ai-quota",
+  "version": "0.1.0",
+  "description": "Local-first multi-provider AI subscription quota, 5-hour/weekly burn pacing CLI and web dashboard for Claude, Codex, and Gemini.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Kelly Seale <kelly@kellyseale.com>",
+  "homepage": "https://github.com/jordnlvr/ai-quota#readme",
+  "bugs": {
+    "url": "https://github.com/jordnlvr/ai-quota/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jordnlvr/ai-quota.git"
+  },
+  "keywords": [
+    "ai-usage",
+    "quota",
+    "claude-code",
+    "codex",
+    "gemini",
+    "rate-limit",
+    "dashboard",
+    "cli",
+    "developer-tools"
+  ],
+  "bin": {
+    "ai-quota": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "LICENSE",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test test/*.test.ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.15.0",
+    "typescript": "^5.8.3"
+  }
+}
