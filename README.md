@@ -1,58 +1,52 @@
 # ai-quota
 
-[![CI](https://github.com/jordnlvr/ai-quota/actions/workflows/ci.yml/badge.svg)](https://github.com/jordnlvr/ai-quota/actions/workflows/ci.yml)
-[![MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-337733.svg)](https://nodejs.org/)
-![Zero Dependencies](https://img.shields.io/badge/runtime%20dependencies-0-337733.svg)
+Token totals don't answer the only question that matters mid-sprint: **am I going to hit a rate limit before this window resets?**
 
-**See which AI subscription will run out before it resets.** Running Claude, Codex, and Gemini in parallel makes raw token totals hard to act on. Spending 42% of a quota early in a five-hour window means something different from spending it just before reset. ai-quota compares quota used with time elapsed, projects end-of-window usage, and shows how much you can spend per hour until reset.
+`ai-quota` tracks 5-hour rolling and 7-day subscription windows across **Claude, Codex, and Gemini** from one local CLI, shell statusline, or localhost dashboard — comparing actual quota burned against elapsed window time so you know when to throttle down or shift work to another provider.
 
-Check headroom from your terminal, a shell statusline, or a local dark/light dashboard. ai-quota reads local CLI logs where available or accepts a JSON snapshot. It needs no cloud account and sends no telemetry.
+```text
+$ npx ai-quota --statusline
+Claude 48% (hot) | Codex 54% (on_pace) | Gemini 22% (cool)
 
-![ai-quota dashboard](./assets/dashboard-dark.png)
+$ npx ai-quota --demo
+Claude (Max) · HOT
+  5h  ██████████░░░░░░░░░░  48% used (40% elapsed) · Hot · resets 3h · ETA 2h 10m · safe 17.3%/h
+  7d  ████████░░░░░░░░░░░░  38% used (57% elapsed) · Cool · resets 3d · safe 0.9%/h
 
-## Quickstart
-
-Requires Node.js 22 or later.
-
-```sh
-npx ai-quota --demo                # Sample terminal report
-npx ai-quota serve --demo          # Open the localhost URL printed by the CLI
-npx ai-quota --statusline          # One line for tmux, Starship, or a shell prompt
-npx ai-quota --input quota.json    # Read a local JSON snapshot
+Codex (Pro) · HOT
+  5h  ███████████░░░░░░░░░  54% used (60% elapsed) · On pace · resets 2h · safe 23.0%/h
+  7d  ██████████░░░░░░░░░░  52% used (43% elapsed) · Hot · resets 4d · ETA 2d 18h · safe 0.5%/h
 ```
 
-The dashboard bar shows quota used. The vertical marker shows how far the reset window has elapsed. The projection and exhaustion ETA assume the current burn rate continues. Reset countdowns and estimates reflect the latest snapshot. Use **Refresh** in the local server to update them.
+### Localhost Dashboard (`npx ai-quota serve --demo`)
 
-## Pacing states
+The bar shows quota used; the vertical tick shows how far through the reset window you are. If the bar passes the tick, you're burning hot.
 
-- **Idle** (`idle`) — No observed burn yet.
-- **Cool** (`cool`) — Usage is behind elapsed time.
-- **On pace** (`on_pace`) — Usage is broadly tracking elapsed time.
-- **Hot** (`hot`) — Usage is ahead of elapsed time.
-- **Critical** (`critical`) — The burn rate puts the window at serious risk of early exhaustion.
-- **Exhausted** (`exhausted`) — The quota has been used up.
+![ai-quota dashboard in light mode](./assets/dashboard-light.png)
 
-## CLI
+<details>
+<summary>Dark theme preview</summary>
 
-- `status` (default) prints the terminal report.
-- `serve` starts the localhost dashboard and JSON endpoint at `/api/quota`.
-- `--demo` uses sample data.
-- `--input <file>` loads a local quota snapshot.
-- `--json` emits the structured report.
-- `--statusline` emits one compact, newline-free line.
-- `--port <n>` sets the dashboard port for `serve`.
-- `--help` and `--version` show usage and version information.
+![ai-quota dashboard in dark mode](./assets/dashboard-dark.png)
 
-## Agent Skill
+</details>
 
-Copy the [`skills/ai-quota`](skills/ai-quota/) directory into your agent's skills directory. The [skill](skills/ai-quota/SKILL.md) checks pacing before heavy multi-agent runs and identifies the provider window that limits concurrency or timing.
+---
 
-## Develop
+### How pacing works
 
-```sh
-npm ci
-npm run typecheck
-npm run build
-npm test
-```
+Instead of just printing raw token numbers, every window gets four live signals:
+1. **Burn ratio:** `% used ÷ % elapsed`. Under `0.7` is `cool`; `0.7–1.15` is `on_pace`; projected over `100%` is `hot`; projected over `120%` or `>= 90%` used is `critical`.
+2. **Projected end-of-window %:** Where you'll land at reset if you keep going at your current pace.
+3. **Exhaustion ETA:** Time left before you hit 100% at the current rate.
+4. **Safe hourly budget:** Exact `%/hour` headroom remaining until reset.
+
+### Local-first, zero cloud account
+
+- Reads local CLI session logs (`~/.claude/projects`, `~/.codex/sessions`, `~/.gemini/tmp`) when present, accepts a local JSON snapshot (`--input quota.json`), or runs realistic sample data (`--demo`).
+- Zero runtime dependencies (`dependencies: {}`), zero telemetry, zero external CDN calls in the dashboard.
+- Commands: `ai-quota` (terminal summary), `ai-quota serve --port 4318` (dashboard + `/api/quota`), `--statusline` (tmux/Starship prompt), `--json` (scripting), and [`skills/ai-quota/SKILL.md`](./skills/ai-quota/SKILL.md) for pre-flight agent checks.
+
+---
+
+[![CI](https://github.com/jordnlvr/ai-quota/actions/workflows/ci.yml/badge.svg)](https://github.com/jordnlvr/ai-quota/actions/workflows/ci.yml) · MIT License · Node 22+ · 0 runtime deps
