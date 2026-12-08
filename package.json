@@ -1,6 +1,6 @@
 {
   "name": "@jordnlvr/ai-quota",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Local-first multi-provider AI subscription quota, 5-hour/weekly burn pacing CLI and web dashboard for Claude, Codex, and Gemini.",
   "type": "module",
   "license": "MIT",
