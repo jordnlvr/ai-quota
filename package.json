@@ -1,5 +1,5 @@
 {
-  "name": "ai-quota",
+  "name": "@jordnlvr/ai-quota",
   "version": "0.1.0",
   "description": "Local-first multi-provider AI subscription quota, 5-hour/weekly burn pacing CLI and web dashboard for Claude, Codex, and Gemini.",
   "type": "module",
@@ -11,7 +11,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/jordnlvr/ai-quota.git"
+    "url": "git+https://github.com/jordnlvr/ai-quota.git"
   },
   "keywords": [
     "ai-usage",
@@ -25,7 +25,7 @@
     "developer-tools"
   ],
   "bin": {
-    "ai-quota": "./dist/cli.js"
+    "ai-quota": "dist/cli.js"
   },
   "exports": {
     ".": {

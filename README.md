@@ -5,10 +5,10 @@ Token totals don't answer the only question that matters mid-sprint: **am I goin
 `ai-quota` tracks 5-hour rolling and 7-day subscription windows across **Claude, Codex, and Gemini** from one local CLI, shell statusline, or localhost dashboard — comparing actual quota burned against elapsed window time so you know when to throttle down or shift work to another provider.
 
 ```text
-$ npx ai-quota --statusline
+$ npx --yes --package=@jordnlvr/ai-quota -- ai-quota --statusline
 Claude 48% (hot) | Codex 54% (on_pace) | Gemini 22% (cool)
 
-$ npx ai-quota --demo
+$ npx --yes --package=@jordnlvr/ai-quota -- ai-quota --demo
 Claude (Max) · HOT
   5h  ██████████░░░░░░░░░░  48% used (40% elapsed) · Hot · resets 3h · ETA 2h 10m · safe 17.3%/h
   7d  ████████░░░░░░░░░░░░  38% used (57% elapsed) · Cool · resets 3d · safe 0.9%/h
@@ -18,7 +18,7 @@ Codex (Pro) · HOT
   7d  ██████████░░░░░░░░░░  52% used (43% elapsed) · Hot · resets 4d · ETA 2d 18h · safe 0.5%/h
 ```
 
-### Localhost Dashboard (`npx ai-quota serve --demo`)
+### Localhost Dashboard (`npx --yes --package=@jordnlvr/ai-quota -- ai-quota serve --demo`)
 
 The bar shows quota used; the vertical tick shows how far through the reset window you are. If the bar passes the tick, you're burning hot.
 
